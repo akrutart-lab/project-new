@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Домашний личный стилист</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar__inner">
+        <div class="brand">
+          <div class="brand__mark" aria-hidden="true"></div>
+          <div class="brand__text">
+            <h1 class="brand__title">Домашний личный стилист</h1>
+            <p class="brand__subtitle">Подбор образов по описанию гардероба или по фото</p>
+          </div>
+        </div>
+        <div class="topbar__hint">
+          2–3 варианта лука + советы к дополнениям + базовый 3D-визуальный выбор
+        </div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel panel--controls">
+        <div class="panel__section">
+          <h2 class="panel__title">Что нужно собрать?</h2>
+          <label class="field">
+            <span class="field__label">Описание деталей гардероба / настроение</span>
+            <textarea
+              id="description"
+              class="field__input field__input--textarea"
+              rows="5"
+              placeholder="Например: 'есть черные джинсы, белая футболка, хочется жакет и кроссовки. Стиль — повседневный, без лишнего блеска'"
+            ></textarea>
+          </label>
+          <div class="row row--gap">
+            <label class="field field--file">
+              <span class="field__label">Фото одежды (опционально)</span>
+              <input id="photoInput" class="field__input" type="file" accept="image/*" />
+            </label>
+            <div class="photoPreview" aria-live="polite">
+              <div class="photoPreview__box" id="photoPreviewBox">
+                <div class="photoPreview__placeholder">Фото не выбрано</div>
+              </div>
+              <div class="photoPreview__meta" id="photoPreviewMeta"></div>
+            </div>
+          </div>
+
+          <button id="generateBtn" class="btn btn--primary" type="button">
+            Сгенерировать 2–3 лука
+          </button>
+          <div class="smallNote" id="statusLine" role="status"></div>
+        </div>
+
+        <div class="panel__divider"></div>
+
+        <div class="panel__section">
+          <h2 class="panel__title">Параметры для 3D</h2>
+          <div class="grid grid--2">
+            <label class="field">
+              <span class="field__label">Типовая фигура</span>
+              <select id="bodySize" class="field__input">
+                <option value="S">S — стройная</option>
+                <option value="M" selected>M — типовая</option>
+                <option value="XXXL">XXXL</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field__label">Длина волос</span>
+              <select id="hairLength" class="field__input">
+                <option value="short">короткие</option>
+                <option value="medium" selected>средние</option>
+                <option value="long">длинные</option>
+              </select>
+            </label>
+          </div>
+          <div class="grid grid--2">
+            <label class="field">
+              <span class="field__label">Цвет волос</span>
+              <input id="hairColor" class="field__input field__input--color" type="color" value="#2b1b14" />
+              <span class="field__help">Можно выбрать любой цвет</span>
+            </label>
+            <div class="field field--helpBox">
+              <span class="field__label">Подсказка</span>
+              <div class="field__text">
+                3D-аватар — упрощённый. Он помогает быстро визуально выбрать компоновку цветов и силуэта.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel__divider"></div>
+
+        <div class="panel__section">
+          <h2 class="panel__title">Варианты комплектаций</h2>
+          <div id="outfitList" class="outfits" aria-live="polite"></div>
+          <div class="recommendations" id="recommendations" hidden></div>
+        </div>
+      </section>
+
+      <section class="panel panel--viewer">
+        <div class="panel__section panel__section--viewer">
+          <div class="viewerHeader">
+            <div>
+              <h2 class="panel__title">3D-вид</h2>
+              <div class="viewerSub">Стилист обновляет одежду под выбранный вариант лука</div>
+            </div>
+            <div class="viewerActions">
+              <button id="resetViewBtn" class="btn btn--ghost" type="button">Сбросить камеру</button>
+            </div>
+          </div>
+          <div class="threeWrap">
+            <div id="threeContainer" class="threeContainer" role="img" aria-label="3D превью образа"></div>
+          </div>
+          <div class="viewerFooter">
+            <div class="pill">Поворот: мышь / тач-скролл</div>
+            <div class="pill">Силуэт: изменяется размер фигуры</div>
+            <div class="pill" id="palettePill" hidden>Палитра: из фото</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer__inner">
+        Локальный прототип: генерация луков и “3D” делаются в браузере без серверов и AI-обучения.
+      </div>
+    </footer>
+
+    <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+    <script src="https://unpkg.com/three@0.160.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
+
